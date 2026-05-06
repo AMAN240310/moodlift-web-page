@@ -1,0 +1,215 @@
+/* ═══════════════════════════════════════════════════════════
+   MoodLift — Global Styles
+   Aesthetic: Cyberpunk AI dashboard · Deep space dark · Neon accents
+   ═══════════════════════════════════════════════════════════ */
+
+:root {
+  /* Color palette */
+  --bg-void:       #05070f;
+  --bg-deep:       #080c18;
+  --bg-surface:    #0d1225;
+  --bg-card:       rgba(13, 18, 37, 0.75);
+  --bg-card-hover: rgba(18, 26, 52, 0.9);
+
+  --accent-cyan:   #00f5ff;
+  --accent-purple: #a855f7;
+  --accent-pink:   #ff006e;
+  --accent-green:  #00ff87;
+  --accent-amber:  #ffb800;
+  --accent-red:    #ff3d5a;
+
+  --text-primary:  #e8eeff;
+  --text-secondary:#8b99c4;
+  --text-muted:    #4a5580;
+  --text-accent:   #00f5ff;
+
+  --border-dim:    rgba(0, 245, 255, 0.08);
+  --border-glow:   rgba(0, 245, 255, 0.25);
+
+  /* Emotion colors */
+  --emotion-happy:    #00ff87;
+  --emotion-sad:      #4488ff;
+  --emotion-angry:    #ff3d5a;
+  --emotion-fear:     #ff8c00;
+  --emotion-neutral:  #8b99c4;
+  --emotion-surprise: #00f5ff;
+  --emotion-disgust:  #a855f7;
+
+  /* Typography */
+  --font-display: "Orbitron", "Courier New", monospace;
+  --font-mono:    "Space Mono", "Courier New", monospace;
+  --font-body:    "DM Sans", system-ui, sans-serif;
+
+  /* Spacing */
+  --gap-xs: 4px;
+  --gap-sm: 8px;
+  --gap-md: 16px;
+  --gap-lg: 24px;
+  --gap-xl: 40px;
+
+  /* Radii */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-xl: 32px;
+}
+
+/* ── Reset ───────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { font-size: 16px; scroll-behavior: smooth; }
+
+body {
+  background: var(--bg-void);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-weight: 400;
+  line-height: 1.6;
+  overflow-x: hidden;
+  min-height: 100vh;
+
+  /* Subtle noise texture */
+  background-image:
+    radial-gradient(ellipse 80% 60% at 20% 10%, rgba(168, 85, 247, 0.06) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 80% at 80% 90%, rgba(0, 245, 255, 0.05) 0%, transparent 60%);
+}
+
+/* ── Scrollbar ───────────────────────────────────────────── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--bg-void); }
+::-webkit-scrollbar-thumb {
+  background: var(--border-glow);
+  border-radius: 99px;
+}
+
+/* ── Glass card ──────────────────────────────────────────── */
+.glass {
+  background:   var(--bg-card);
+  border:       1px solid var(--border-dim);
+  border-radius: var(--radius-lg);
+  backdrop-filter: blur(16px) saturate(1.4);
+  -webkit-backdrop-filter: blur(16px) saturate(1.4);
+}
+
+.glass-bright {
+  background:   rgba(13, 18, 37, 0.9);
+  border:       1px solid var(--border-glow);
+  border-radius: var(--radius-lg);
+  backdrop-filter: blur(20px);
+}
+
+/* ── Glow text ───────────────────────────────────────────── */
+.glow-cyan  { text-shadow: 0 0 20px rgba(0, 245, 255, 0.6); }
+.glow-purple { text-shadow: 0 0 20px rgba(168, 85, 247, 0.6); }
+
+/* ── Animations ──────────────────────────────────────────── */
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse-ring {
+  0%   { transform: scale(1);    opacity: 0.7; }
+  50%  { transform: scale(1.08); opacity: 0.3; }
+  100% { transform: scale(1);    opacity: 0.7; }
+}
+
+@keyframes scanline {
+  from { transform: translateY(-100%); }
+  to   { transform: translateY(100vh); }
+}
+
+@keyframes blink-dot {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.2; }
+}
+
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position:  200% center; }
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-6px); }
+}
+
+/* Utility classes */
+.fade-in { animation: fadeSlideUp 0.4s ease both; }
+
+/* ── Neon button ─────────────────────────────────────────── */
+.btn-neon {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--gap-sm);
+  padding: 12px 28px;
+  border: 1.5px solid var(--accent-cyan);
+  border-radius: var(--radius-md);
+  background: rgba(0, 245, 255, 0.06);
+  color: var(--accent-cyan);
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 0 16px rgba(0, 245, 255, 0.1), inset 0 0 16px rgba(0, 245, 255, 0.04);
+}
+
+.btn-neon:hover {
+  background: rgba(0, 245, 255, 0.14);
+  box-shadow: 0 0 28px rgba(0, 245, 255, 0.3), inset 0 0 28px rgba(0, 245, 255, 0.08);
+}
+
+.btn-neon.danger {
+  border-color: var(--accent-pink);
+  color:        var(--accent-pink);
+  background: rgba(255, 0, 110, 0.06);
+  box-shadow: 0 0 16px rgba(255, 0, 110, 0.1), inset 0 0 16px rgba(255, 0, 110, 0.04);
+}
+
+.btn-neon.danger:hover {
+  background: rgba(255, 0, 110, 0.14);
+  box-shadow: 0 0 28px rgba(255, 0, 110, 0.3), inset 0 0 28px rgba(255, 0, 110, 0.08);
+}
+
+/* ── Status dot ──────────────────────────────────────────── */
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent-green);
+  animation: blink-dot 1.8s ease-in-out infinite;
+  box-shadow: 0 0 8px var(--accent-green);
+}
+
+.status-dot.offline {
+  background: var(--text-muted);
+  box-shadow: none;
+  animation: none;
+}
+
+.status-dot.error {
+  background: var(--accent-red);
+  box-shadow: 0 0 8px var(--accent-red);
+}
+
+/* ── Confidence bar ──────────────────────────────────────── */
+.conf-bar-track {
+  height: 4px;
+  background: rgba(255,255,255,0.06);
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.conf-bar-fill {
+  height: 100%;
+  border-radius: 99px;
+  transition: width 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+}
